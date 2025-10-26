@@ -1,0 +1,166 @@
+.hero {
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #001a33, #000814 80%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Container */
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 1300px;
+  gap: 40px;
+  position: relative;
+}
+
+/* Left Text */
+.hero-left {
+  flex: 1;
+  animation: fadeInLeft 1.2s ease-out;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  color: #00aaff;
+  text-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* Right Icons */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Base Icon Style */
+.hero-icon {
+  font-size: 12rem;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 25px rgba(0, 170, 255, 0.7));
+}
+
+/* =========================
+   ICON-SPECIFIC EFFECTS
+========================= */
+
+/* 🎨 Brush — glowing paint trail */
+.paintbrush {
+  color: #00aaff;
+  animation: paintSweep 2.5s infinite linear;
+  position: relative;
+}
+
+@keyframes paintSweep {
+  0%, 100% {
+    text-shadow: 0 0 20px #00aaff, 0 0 40px #0077cc;
+    transform: rotate(-5deg);
+  }
+  50% {
+    text-shadow: 0 0 35px #00ffff, 0 0 80px #00aaff;
+    transform: rotate(10deg);
+  }
+}
+
+/* 💻 Laptop — typing effect */
+.laptop {
+  position: relative;
+  color: #00aaff;
+  animation: laptopPulse 2s infinite ease-in-out;
+}
+
+@keyframes laptopPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px #00aaff); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 30px #00ffff); }
+}
+
+.laptop::after {
+  content: "|";
+  color: #fff;
+  font-size: 2rem;
+  position: absolute;
+  right: -20px;
+  bottom: 30px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 🌍 Globe — rotating with tags */
+.globe-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.globe {
+  color: #00aaff;
+  animation: globeSpin 6s linear infinite;
+}
+
+@keyframes globeSpin {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateY(360deg) rotateZ(10deg); }
+}
+
+.code-tag {
+  position: absolute;
+  font-size: 1rem;
+  color: #00ffff;
+  opacity: 0.8;
+  animation: floatAround 6s infinite ease-in-out;
+}
+
+.tag1 { top: 10%; left: 70%; animation-delay: 0s; }
+.tag2 { top: 60%; left: 10%; animation-delay: 1s; }
+.tag3 { top: 80%; left: 80%; animation-delay: 2s; }
+
+@keyframes floatAround {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+  50% { transform: translate(20px, -15px) rotate(15deg); opacity: 1; }
+}
+
+/* 🚀 Rocket — glow + lift effect */
+.rocket {
+  color: #00ffff;
+  animation: rocketPulse 2s infinite ease-in-out;
+}
+
+@keyframes rocketPulse {
+  0% { transform: translateY(0); filter: drop-shadow(0 0 15px #00ffff); }
+  50% { transform: translateY(-10px) scale(1.05); filter: drop-shadow(0 0 30px #00ffff); }
+  100% { transform: translateY(0); }
+}
+
+/* =========================
+   ANIMATIONS + RESPONSIVE
+========================= */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .hero-container { flex-direction: column-reverse; text-align: center; }
+  .hero-title { font-size: 2.8rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+  .hero-icon { font-size: 9rem; }
+}
